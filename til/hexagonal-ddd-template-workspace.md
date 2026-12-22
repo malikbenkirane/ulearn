@@ -35,7 +35,19 @@ e2e tests that run with `go test ./...` and no containers. When a reference
 doc needs code, it points at the example rather than re-implementing it —
 drift between copies is the failure mode the whole setup exists to prevent.
 
+The same artifacts double as guardrails for AI agents. A coding agent asked to
+extend the standards faces a hallucination fence: every claim needs a verdict
+tag and a source, so "the literature says" becomes checkable instead of
+trusted. When the agent cites code, it cites the one example that compiles
+and is tested on every run, with `go build`/`go vet`/`go test` as the
+gate. The §11 review checklist reads directly as acceptance criteria for
+agent-generated changes, and the skill maintains its reference docs as
+pointers into the workspace — improving the workspace improves every agent
+that loads the skill, without either side editing the other.
+
 If you maintain an architecture standard for your team, the transferable
 move is not the hexagon: it's (1) attribute every rule to a source, (2) audit
 existing guidance against those sources in public, and (3) keep one green
-canonical implementation that the docs reference.
+canonical implementation that the docs reference. Those three also happen to
+be what makes the standard machine-enforceable, which is where an agent can
+actually help.
